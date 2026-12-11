@@ -1467,6 +1467,16 @@ void M_ApplyPlatformDefaults(void)
     M_ApplyWindowsCEDefaults();
 #endif
 
+#ifdef MC3100_CONTROLS
+    // The DIB driver can use the native 320x320 display without a mode switch.
+    video_driver = "windib";
+    screen_width = 320;
+    screen_height = 320;
+    fullscreen = 1;
+    autoadjust_video_settings = 0;
+    key_use = '9';
+#endif
+
     // Before SDL_mixer version 1.2.11, MIDI music caused the game
     // to crash when it looped.  If this is an old SDL_mixer version,
     // disable MIDI.

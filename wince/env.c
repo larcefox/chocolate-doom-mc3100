@@ -25,7 +25,7 @@ static void WCharToChar(wchar_t *src, char *dest, int buf_len)
 
 static void SetEnvironment(char *env_string, wchar_t *wvalue)
 {
-    char value[MAX_PATH + 10];
+    char value[MAX_PATH + 16];
     int env_len;
 
     // Construct the string for putenv: NAME=value
@@ -88,5 +88,20 @@ void PopulateEnvironment(void)
 
     SHGetSpecialFolderPath(NULL, temp, CSIDL_PERSONAL, 0);
     SetEnvironment("HOME=", temp);
+
+#ifdef MC3100_CONTROLS
+    // Windows CE has no per-process current directory. Find the IWAD
+    // next to the executable when launched from the shell.
+    DWORD length = GetModuleFileNameW(NULL, temp, MAX_PATH);
+    if (length && length < MAX_PATH)
+    {
+        wchar_t *separator = wcsrchr(temp, L'\\');
+        if (separator && separator != temp)
+        {
+            *separator = L'\0';
+            SetEnvironment("DOOMWADDIR=", temp);
+        }
+    }
+#endif
 }
 

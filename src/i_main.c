@@ -34,6 +34,10 @@
 #include "m_argv.h"
 #include "d_main.h"
 
+#ifdef MC3100_CONTROLS
+#include "mc3100_controls.h"
+#endif
+
 #if defined(_WIN32_WCE)
 
 // Windows CE?  I doubt it even supports SMP..
@@ -139,6 +143,10 @@ int main(int argc, char **argv)
     // Populate the environment with the values we normally find.
 
     PopulateEnvironment();
+
+#ifdef MC3100_CONTROLS
+    MC3100_Init();
+#endif
 
 #endif
 

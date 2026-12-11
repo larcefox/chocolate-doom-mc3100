@@ -179,6 +179,10 @@ int mouse_threshold = 10;
 
 static boolean MouseShouldBeGrabbed()
 {
+#ifdef MC3100_CONTROLS
+    // Let Windows CE handle the taskbar and title bar while Doom is open.
+    return false;
+#else
     // never grab the mouse when in screensaver mode
    
     if (screensaver_mode)
@@ -231,6 +235,7 @@ static boolean MouseShouldBeGrabbed()
     return (gamestate == GS_LEVEL) && !demoplayback;
 
 #endif /* #ifndef _WIN32_WCE */
+#endif /* MC3100_CONTROLS */
 }
 
 // Update the value of window_focused when we get a focus event
@@ -359,7 +364,12 @@ static int TranslateKey(SDL_keysym *sym)
       case SDLK_CAPSLOCK: return KEY_CAPSLOCK;
       case SDLK_SCROLLOCK: return KEY_SCRLCK;
 
-      case SDLK_KP0: return KEYP_0;
+      case SDLK_KP0:
+#ifdef MC3100_CONTROLS
+        return '0';
+#else
+        return KEYP_0;
+#endif
       case SDLK_KP1: return KEYP_1;
       case SDLK_KP2: return KEYP_2;
       case SDLK_KP3: return KEYP_3;
@@ -368,7 +378,12 @@ static int TranslateKey(SDL_keysym *sym)
       case SDLK_KP6: return KEYP_6;
       case SDLK_KP7: return KEYP_7;
       case SDLK_KP8: return KEYP_8;
-      case SDLK_KP9: return KEYP_9;
+      case SDLK_KP9:
+#ifdef MC3100_CONTROLS
+        return '9';
+#else
+        return KEYP_9;
+#endif
 
       case SDLK_KP_PERIOD:   return KEYP_PERIOD;
       case SDLK_KP_MULTIPLY: return KEYP_MULTIPLY;

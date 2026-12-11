@@ -77,6 +77,9 @@
 
 #include "g_game.h"
 
+#ifdef MC3100_CONTROLS
+#include "mc3100_controls.h"
+#endif
 
 #define SAVEGAMESIZE	0x2c000
 
@@ -411,6 +414,15 @@ void G_BuildTiccmd (ticcmd_t* cmd)
     int		tspeed; 
     int		forward;
     int		side;
+#ifdef MC3100_CONTROLS
+    mc3100_input_t handheld;
+    boolean handheld_playing = gamestate == GS_LEVEL && !menuactive
+                             && !paused && !demoplayback;
+
+    if (handheld_playing && gamekeydown['0'])
+        MC3100_Recenter();
+    MC3100_ReadInput(handheld_playing, &handheld);
+#endif
 
     memset(cmd, 0, sizeof(ticcmd_t));
 
@@ -512,6 +524,10 @@ void G_BuildTiccmd (ticcmd_t* cmd)
     if (gamekeydown[key_fire] || mousebuttons[mousebfire] 
 	|| joybuttons[joybfire]) 
 	cmd->buttons |= BT_ATTACK; 
+#ifdef MC3100_CONTROLS
+    if (handheld.fire)
+        cmd->buttons |= BT_ATTACK;
+#endif
  
     if (gamekeydown[key_use]
      || joybuttons[joybuse]
@@ -611,6 +627,11 @@ void G_BuildTiccmd (ticcmd_t* cmd)
 	side += mousex*2; 
     else 
 	cmd->angleturn -= mousex*0x8; 
+
+#ifdef MC3100_CONTROLS
+    forward += handheld.forward * forwardmove[0] / 100;
+    cmd->angleturn -= handheld.turn * angleturn[0] / 100;
+#endif
 
     if (mousex == 0)
     {

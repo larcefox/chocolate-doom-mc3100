@@ -326,6 +326,9 @@ static struct
     {"doom.wad",     doom},
     {"doom1.wad",    doom},
     {"chex.wad",     doom},
+#ifdef MC3100_CONTROLS
+    {"freedoom2.wad", doom2},
+#endif
 };
             
 // Hack for chex quest mode
@@ -911,6 +914,14 @@ void D_IdentifyVersion(void)
 
 void D_SetGameDescription(void)
 {
+#ifdef MC3100_CONTROLS
+    if (gamemission == doom2 && W_CheckNumForName("FREEDOOM") >= 0)
+    {
+        gamedescription = "Freedoom: Phase 2";
+        return;
+    }
+#endif
+
     gamedescription = "Unknown";
 
     if (gamemission == doom)

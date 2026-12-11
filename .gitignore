@@ -1,4 +1,5 @@
 Makefile.in
+/build/
 Makefile
 INSTALL
 CMDLINE
